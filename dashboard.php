@@ -20,7 +20,8 @@ if (!isset($_SESSION['user_id'])) {
             <a href="dashboard.php"><strong>Inicio</strong></a><br>
             <?php if ($_SESSION['rol'] === 'administrador'): ?>
                 <a href="apps.php">Registrar Apps</a><br>
-                <a href="reportes.php">Ver Reportes</a>
+                <a href="reportes.php">Ver Reportes</a><br>
+                <a href="encuesta.php">Responder Encuesta</a><br>
             <?php else: ?>
                 <a href="encuesta.php">Responder Encuesta</a><br>
             <?php endif; ?>
