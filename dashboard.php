@@ -17,12 +17,12 @@ if (!isset($_SESSION['user_id'])) {
     
     <nav>
         <div>
-            <a href="dashboard.php"><strong>Inicio</strong></a>
+            <a href="dashboard.php"><strong>Inicio</strong></a><br>
             <?php if ($_SESSION['rol'] === 'administrador'): ?>
-                <a href="apps.php">Registrar Apps</a>
+                <a href="apps.php">Registrar Apps</a><br>
                 <a href="reportes.php">Ver Reportes</a>
             <?php else: ?>
-                <a href="encuesta.php">Responder Encuesta</a>
+                <a href="encuesta.php">Responder Encuesta</a><br>
             <?php endif; ?>
         </div>
         <a href="logout.php" class="logout">Cerrar sesion</a>
