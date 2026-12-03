@@ -11,9 +11,12 @@ $options = [
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES   => false,
 ];
+
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
+    echo "Conexión exitosa a la base de datos";
 } catch (\PDOException $e) {
     die("Error de conexion a la base de datos: " . $e->getMessage());
 }
 ?>
+
