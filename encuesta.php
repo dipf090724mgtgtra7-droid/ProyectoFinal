@@ -62,7 +62,7 @@ $aplicaciones = $consulta->fetchAll();
 </head>
 <body>
     <nav>
-        <a href="dashboard.php">Volver al Inicio</a> | 
+        <a href="dashboard.php">Volver al Inicio</a><br> | 
         <a href="logout.php">Cerrar sesion</a>
     </nav>
     <h2>Cuestionario de Uso de Aplicaciones</h2>

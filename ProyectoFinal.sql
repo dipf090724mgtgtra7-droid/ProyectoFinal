@@ -1,7 +1,6 @@
 CREATE DATABASE sistema_encuestas;
 USE sistema_encuestas;
 
--- 1. Tabla de usuarios (compatible con tu login y registro + edad)
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre_completo VARCHAR(150) NOT NULL,
@@ -12,14 +11,12 @@ CREATE TABLE usuarios (
     edad INT DEFAULT NULL
 );
 
--- 2. Tabla de aplicaciones
 CREATE TABLE aplicaciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre_app VARCHAR(100) NOT NULL,
-    es_productiva TINYINT(1) NOT NULL -- 1 = Productiva, 0 = No productiva
+    es_productiva TINYINT(1) NOT NULL
 );
 
--- 3. Tabla para guardar las respuestas de la encuesta (horas de uso)
 CREATE TABLE registro_uso (
     id INT AUTO_INCREMENT PRIMARY KEY,
     usuario_id INT NOT NULL,
@@ -30,7 +27,6 @@ CREATE TABLE registro_uso (
     FOREIGN KEY (app_id) REFERENCES aplicaciones(id) ON DELETE CASCADE
 );
 
--- Datos iniciales de aplicaciones para probar el formulario
 INSERT INTO aplicaciones (nombre_app, es_productiva) VALUES 
 ('Duolingo', 1),
 ('Microsoft Excel', 1),
