@@ -1,0 +1,316 @@
+:root {
+    --morado-base: #7f59b0;       
+    --morado-hover: #561f9e;      
+    --azul-secundario: #3860a0;   
+    --dorado: #d4af37;            
+    --dorado-suave: #f5e6b3;      
+    --fondo-pagina: #f4f3f8;      
+    --blanco: #ffffff;
+    --texto-oscuro: #1f1f2e;
+    --texto-suave: #5a5a72;
+    --borde-gris: #dcd9e6;
+    --error-fondo: #fde8e8;
+    --error-texto: #9b1c1c;
+    --exito-fondo: #def7ec;
+    --exito-texto: #03543f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+nav {
+    background-color: var(--azul-secundario);
+    border-bottom: 3px solid var(--dorado);
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+nav br {
+    display: none;
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 5px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background-color: var(--morado-base);
+    color: var(--dorado-suave);
+}
+
+nav a.logout {
+    background-color: var(--morado-base);
+    border: 1px solid var(--dorado);
+    color: var(--dorado-suave);
+}
+
+nav a.logout:hover {
+    background-color: var(--dorado);
+    color: var(--azul-secundario);
+}
+
+.container,
+body > form,
+body > table,
+body > h2,
+body > h3,
+body > p {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.card,
+.login-box,
+.box {
+    background-color: var(--blanco);
+    border-top: 4px solid var(--morado-base);
+    border-bottom: 2px solid var(--dorado);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.login-box,
+.box {
+    max-width: 420px;
+    margin: 50px auto;
+}
+
+h2 {
+    color: var(--morado-base);
+    border-bottom: 2px solid var(--dorado);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    font-size: 1.6rem;
+}
+
+h3 {
+    color: var(--azul-secundario);
+    margin-top: 22px;
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.error,
+p[style*="color: red"] {
+    background-color: var(--error-fondo);
+    color: var(--error-texto) !important;
+    border-left: 4px solid var(--error-texto);
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.exito,
+p[style*="color: green"] {
+    background-color: var(--exito-fondo);
+    color: var(--exito-texto) !important;
+    border-left: 4px solid var(--exito-texto);
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+form {
+    background-color: var(--blanco);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-gris);
+    margin-bottom: 25px;
+}
+
+.login-box form,
+.box form {
+    padding: 0;
+    border: none;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--azul-secundario);
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--borde-gris);
+    border-radius: 5px;
+    font-size: 1rem;
+    color: var(--texto-oscuro);
+    background-color: var(--blanco);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--morado-base);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35);
+}
+
+input:invalid:focus {
+    border-color: var(--error-texto);
+}
+
+table input[type="number"] {
+    max-width: 120px;
+    margin-bottom: 0;
+}
+
+button,
+.btn-registro {
+    display: inline-block;
+    background-color: var(--morado-base);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover,
+.btn-registro:hover {
+    background-color: var(--morado-hover);
+    color: var(--dorado-suave);
+}
+
+.login-box button,
+.box button,
+.btn-registro {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.btn-registro {
+    background-color: var(--azul-secundario);
+}
+
+.link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: var(--morado-base);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: var(--azul-secundario);
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+    margin-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+thead {
+    background-color: var(--morado-base);
+    color: var(--blanco);
+    border-bottom: 3px solid var(--dorado);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid var(--borde-gris);
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f8fc;
+}
+
+tbody tr:hover {
+    background-color: #f1eef9;
+}
+
+td a {
+    color: var(--azul-secundario);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+td a:hover {
+    background-color: var(--dorado-suave);
+    color: var(--morado-base);
+}
+
+footer {
+    max-width: 900px;
+    margin: 30px auto 0 auto;
+    padding: 15px;
+    text-align: center;
+    background-color: var(--azul-secundario);
+    color: var(--blanco);
+    border-top: 3px solid var(--dorado);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+canvas {
+    background-color: var(--blanco);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-gris);
+    max-width: 100%;
+    margin-bottom: 20px;
+}

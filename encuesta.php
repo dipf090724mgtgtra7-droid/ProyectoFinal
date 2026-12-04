@@ -59,6 +59,7 @@ $aplicaciones = $consulta->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Encuesta de Uso de Apps</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav>

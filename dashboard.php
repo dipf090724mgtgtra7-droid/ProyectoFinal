@@ -11,7 +11,7 @@ if (!isset($_SESSION['user_id'])) {
 <head>
     <meta charset="UTF-8">
     <title>Sistema de Encuestas</title>
-   
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     

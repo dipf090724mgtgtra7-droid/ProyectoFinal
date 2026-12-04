@@ -53,6 +53,7 @@ $reporte_edades = $consulta->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Reportes</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav>
