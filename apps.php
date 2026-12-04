@@ -67,6 +67,7 @@ $aplicaciones = $consulta->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Registrar Apps</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav>

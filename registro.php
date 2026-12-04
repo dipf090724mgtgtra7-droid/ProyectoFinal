@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Registrar Usuario - Sistema de Encuestas</title>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="box">
