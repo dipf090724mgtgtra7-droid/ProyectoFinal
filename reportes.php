@@ -140,5 +140,6 @@ $reporte_edades = $consulta->fetchAll();
             <?php endforeach; ?>
         </tbody>
     </table>
+    <script src="charts.js"></script>
 </body>
 </html>

@@ -70,6 +70,7 @@ $aplicaciones = $consulta->fetchAll();
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav>
         <a href="dashboard.php">Volver al Inicio</a> |
         <a href="logout.php">Cerrar sesión</a>
@@ -133,5 +134,6 @@ $aplicaciones = $consulta->fetchAll();
             <?php endforeach; ?>
         </tbody>
     </table>
+    <script src="charts.js"></script>
 </body>
 </html>

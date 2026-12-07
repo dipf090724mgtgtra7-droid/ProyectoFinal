@@ -105,5 +105,6 @@ $aplicaciones = $consulta->fetchAll();
         <br>
         <button type="submit">Enviar Respuestas</button>
     </form>
+   <script src="charts.js"></script>
 </body>
 </html>

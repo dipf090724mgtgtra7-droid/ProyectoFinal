@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         <a href="registro.php" class="btn-registro">Registrar usuario</a>
     </div>
+    <script src="charts.js"></script>
 </body>
 </html>
 

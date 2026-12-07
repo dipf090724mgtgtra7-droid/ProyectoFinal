@@ -1,10 +1,10 @@
 :root {
-    --morado-base: #7f59b0;       
-    --morado-hover: #561f9e;      
-    --azul-secundario: #3860a0;   
-    --dorado: #d4af37;            
-    --dorado-suave: #f5e6b3;      
-    --fondo-pagina: #f4f3f8;      
+    --morado-base: #be99ef;
+    --morado-hover: #5a2e93;
+    --azul-secundario: #5a91ea;
+    --dorado: #d4af37;
+    --dorado-suave: #f5e6b3;
+    --fondo-pagina: #f4f3f8;
     --blanco: #ffffff;
     --texto-oscuro: #1f1f2e;
     --texto-suave: #5a5a72;
@@ -30,6 +30,9 @@ body {
 }
 
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     background-color: var(--azul-secundario);
     border-bottom: 3px solid var(--dorado);
     padding: 15px 25px;
@@ -39,6 +42,13 @@ nav {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+    transition: padding 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+nav.nav-scrolled {
+    padding: 9px 25px;
+    background-color: rgba(16, 32, 58, 0.96);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
 nav div {
@@ -53,15 +63,40 @@ nav br {
 }
 
 nav a {
+    position: relative;
+    overflow: hidden;
     color: var(--blanco);
     text-decoration: none;
     font-weight: bold;
     padding: 8px 14px;
     border-radius: 5px;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background-color: var(--dorado);
+    transform: translateX(-50%);
+    transition: width 0.28s ease;
+}
+
+nav a:hover::after,
+nav a.nav-activo::after {
+    width: 78%;
 }
 
 nav a:hover {
+    background-color: var(--morado-base);
+    color: var(--dorado-suave);
+    transform: translateY(-2px);
+}
+
+nav a.nav-activo {
     background-color: var(--morado-base);
     color: var(--dorado-suave);
 }
@@ -75,6 +110,23 @@ nav a.logout {
 nav a.logout:hover {
     background-color: var(--dorado);
     color: var(--azul-secundario);
+}
+
+.menu-toggle {
+    display: none;
+    background-color: var(--morado-base);
+    color: var(--dorado-suave);
+    border: 1px solid var(--dorado);
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.05);
+    background-color: var(--morado-hover);
 }
 
 .container,
@@ -100,12 +152,31 @@ body > p {
     padding: 25px;
     margin-bottom: 20px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover,
+.login-box:hover,
+.box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(36, 17, 61, 0.14);
 }
 
 .login-box,
 .box {
     max-width: 420px;
     margin: 50px auto;
+}
+
+.anim-item {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-item.anim-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
 h2 {
@@ -216,13 +287,14 @@ button,
     cursor: pointer;
     text-decoration: none;
     text-align: center;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 button:hover,
 .btn-registro:hover {
     background-color: var(--morado-hover);
     color: var(--dorado-suave);
+    transform: translateY(-1px);
 }
 
 .login-box button,
@@ -273,6 +345,10 @@ th, td {
     border-bottom: 1px solid var(--borde-gris);
 }
 
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
 tbody tr:nth-child(even) {
     background-color: #f9f8fc;
 }
@@ -287,6 +363,7 @@ td a {
     text-decoration: none;
     padding: 4px 8px;
     border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 td a:hover {
@@ -313,4 +390,49 @@ canvas {
     border: 1px solid var(--borde-gris);
     max-width: 100%;
     margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    nav {
+        align-items: center;
+    }
+
+    nav .menu-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    nav .menu-links.abierto {
+        display: flex;
+        max-height: 400px;
+        opacity: 1;
+        transform: translateY(0);
+        padding-top: 8px;
+    }
+
+    nav a {
+        width: 100%;
+    }
+
+    .login-box,
+    .box {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
 }
