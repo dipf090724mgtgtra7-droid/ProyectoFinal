@@ -67,5 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="dashboard.php" class="link">Volver al Dashboard</a>
         <?php endif; ?>
     </div>
+    <script src="charts.js"></script>
 </body>
 </html>

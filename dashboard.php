@@ -47,5 +47,6 @@ if (!isset($_SESSION['user_id'])) {
             <?php endif; ?>
         </div>
     </div>
+    <script src="charts.js"></script>
 </body>
 </html>
