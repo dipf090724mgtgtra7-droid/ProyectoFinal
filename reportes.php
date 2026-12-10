@@ -307,3 +307,22 @@ foreach ($grupos_edad as $rango => $datos) {
     <br>
 
     <h3>Promedio de horas en apps no productivas</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Aplicacion</th>
+                <th>Promedio de horas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($reporte_no_productivas as $fila): ?>
+                <tr>
+                    <td><?= htmlspecialchars($fila["nombre_app"]) ?></td>
+                    <td><?= $fila["promedio_horas"] ?> hrs</td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <script src="charts.js"></script>
+</body>
+</html>
