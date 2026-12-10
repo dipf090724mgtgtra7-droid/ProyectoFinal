@@ -22,6 +22,7 @@ CREATE TABLE aplicaciones (
 
 CREATE TABLE registro_uso (
     id INT AUTO_INCREMENT PRIMARY KEY,
+    encuesta_id VARCHAR(50) NOT NULL,
     usuario_id INT NOT NULL,
     app_id INT NOT NULL,
     horas_uso DECIMAL(5, 2) NOT NULL,
@@ -43,14 +44,14 @@ INSERT INTO usuarios (nombre_completo, usuario, correo, password_hash, rol, edad
 ('Carlos Mendoza', 'carlos_m', 'carlos@ejemplo.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'usuario', 22, 'Masculino', 'Licenciatura'),
 ('Elena Torres', 'elena_t', 'elena@ejemplo.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'usuario', 34, 'Femenino', 'Licenciatura');
 
-INSERT INTO registro_uso (usuario_id, app_id, horas_uso, fecha) VALUES
-(1, 1, 1.5, '2026-12-03'),
-(1, 4, 2.0, '2026-12-03'),
-(1, 6, 1.0, '2026-12-03'),
-(1, 2, 3.0, '2026-12-03'),
-(1, 3, 1.5, '2026-12-03'),
-(1, 5, 0.5, '2026-12-03'),
-(2, 4, 3.5, '2026-12-04'),
-(2, 2, 4.0, '2026-12-04'),
-(3, 3, 2.5, '2026-12-04'),
-(3, 5, 1.5, '2026-12-04');
+INSERT INTO registro_uso (encuesta_id, usuario_id, app_id, horas_uso, fecha) VALUES
+('encuesta_01', 1, 1, 1.5, '2026-12-03'),
+('encuesta_01', 1, 4, 2.0, '2026-12-03'),
+('encuesta_01', 1, 6, 1.0, '2026-12-03'),
+('encuesta_01', 1, 2, 3.0, '2026-12-03'),
+('encuesta_01', 1, 3, 1.5, '2026-12-03'),
+('encuesta_01', 1, 5, 0.5, '2026-12-03'),
+('encuesta_02', 2, 4, 3.5, '2026-12-04'),
+('encuesta_02', 2, 2, 4.0, '2026-12-04'),
+('encuesta_03', 3, 3, 2.5, '2026-12-04'),
+('encuesta_03', 3, 5, 1.5, '2026-12-04');

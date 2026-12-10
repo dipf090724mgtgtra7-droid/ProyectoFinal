@@ -44,17 +44,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $consulta = $pdo->prepare($sql);
             $consulta->execute([$edad, $sexo, $escolaridad, $usuario_id]);
 
-            $sql = "INSERT INTO registro_uso (usuario_id, app_id, horas_uso, fecha) VALUES (?, ?, ?, ?)";
+           $encuesta_id = uniqid("enc_", true);
+            $sql = "INSERT INTO registro_uso (encuesta_id, usuario_id, app_id, horas_uso, fecha) VALUES (?, ?, ?, ?, ?)";
             $consulta = $pdo->prepare($sql);
             $guardados = 0;
 
             foreach ($horas as $app_id => $cantidad) {
                 $cantidad = floatval($cantidad);
                 if ($cantidad > 0) {
-                    $consulta->execute([$usuario_id, $app_id, $cantidad, $fecha]);
+                    $consulta->execute([$encuesta_id, $usuario_id, $app_id, $cantidad, $fecha]);
                     $guardados++;
                 }
             }
+
             $mensaje = "Encuesta guardada correctamente. Se registraron $guardados aplicaciones ($total_horas hrs en total).";
         } catch (PDOException $e) {
             $error = "No fue posible guardar la encuesta.";
